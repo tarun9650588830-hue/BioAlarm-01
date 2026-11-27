@@ -10,7 +10,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip BioAlarm project
-        run: unzip -o BioAlarm-Android-Project-2.zip
+        run: |
+          unzip -o BioAlarm-Android-Project-2.zip
+          if [ -f BioAlarm/app/src/main/java/com/bioalarm/app/AlarmActivity.kt ]; then
+            sed -i 's/androidx.activity.ComponentActivity/androidx.fragment.app.FragmentActivity/g; s/ComponentActivity/FragmentActivity/g' BioAlarm/app/src/main/java/com/bioalarm/app/AlarmActivity.kt
+          fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
