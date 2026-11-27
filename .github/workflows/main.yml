@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip BioAlarm project
-        run: unzip -o BioAlarm-Android-Project.zip
+        run: unzip -o BioAlarm-Android-Project-2.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
